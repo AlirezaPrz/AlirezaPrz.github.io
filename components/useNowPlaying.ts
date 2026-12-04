@@ -1,13 +1,13 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import type { NowPlayingPayload } from "@/app/api/lastfm/now-playing/route"
+import type { NowPlayingPayload } from "@/app/api/music/now-playing/route"
 
 type NowPlayingState = { status: "loading" } | NowPlayingPayload
 
 const POLL_MS = 30_000
 
-/** Polls the Last.fm route every 30 s, and pauses while the tab is hidden. */
+/** Polls the now-playing route every 30 s, and pauses while the tab is hidden. */
 export function useNowPlaying(): NowPlayingState {
   const [state, setState] = useState<NowPlayingState>({ status: "loading" })
 
@@ -17,7 +17,7 @@ export function useNowPlaying(): NowPlayingState {
 
     async function tick() {
       try {
-        const res = await fetch("/api/lastfm/now-playing", { cache: "no-store" })
+        const res = await fetch("/api/music/now-playing", { cache: "no-store" })
         const data = (await res.json()) as NowPlayingPayload
         if (!cancelled) setState(data)
       } catch {

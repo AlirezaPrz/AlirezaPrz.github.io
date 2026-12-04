@@ -7,7 +7,7 @@ import { RecommendForm } from "@/components/life/RecommendForm"
 import { TopTracks } from "@/components/life/TopTracks"
 import { music } from "@/data/music"
 import { site } from "@/data/site"
-import { getTopTracks } from "@/lib/lastfm"
+import { getTopTracks } from "@/lib/listenbrainz"
 import { favorites } from "@/data/favorites"
 import { getDiary, recentFiveStars } from "@/lib/letterboxd"
 
@@ -64,9 +64,9 @@ export default async function LifePage() {
 
       <section id="music" aria-labelledby="music-title" className="mt-28 scroll-mt-8 md:mt-36">
         <SectionHead id="music" title="Music">
-          Spotify scrobbles everything to{" "}
-          <a href={site.links.lastfm} target="_blank" rel="noreferrer" className="link">
-            Last.fm
+          Spotify reports everything I play to{" "}
+          <a href={site.links.listenbrainz} target="_blank" rel="noreferrer" className="link">
+            ListenBrainz
           </a>
           , so this is live. If the dot is pulsing, that&apos;s what&apos;s in my headphones right now.
         </SectionHead>

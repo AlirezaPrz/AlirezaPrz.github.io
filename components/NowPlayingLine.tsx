@@ -5,13 +5,13 @@ import { timeAgo } from "@/lib/format"
 import { useNowPlaying } from "./useNowPlaying"
 
 /**
- * One ledger line under the intro: today's entry, written live from Last.fm.
- * It disappears entirely if Last.fm isn't set up or isn't answering.
+ * One ledger line under the intro: today's entry, written live from ListenBrainz.
+ * It disappears entirely if ListenBrainz isn't answering or has nothing yet.
  */
 export function NowPlayingLine() {
   const state = useNowPlaying()
 
-  if (state.status === "unconfigured" || state.status === "error") return null
+  if (state.status === "error") return null
 
   const track = state.status === "ok" ? state.tracks[0] : undefined
   if (state.status === "ok" && !track) return null

@@ -32,7 +32,7 @@ export interface Site {
     linkedin: string
     github: string
     letterboxd: string
-    lastfm: string
+    listenbrainz: string
     /** Path to the downloadable resume in /public */
     resume: string
   }

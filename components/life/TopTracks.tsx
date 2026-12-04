@@ -1,5 +1,5 @@
 import Image from "next/image"
-import type { TopTrack } from "@/lib/lastfm"
+import type { TopTrack } from "@/lib/listenbrainz"
 import { Icon } from "../Icon"
 
 export function TopTracks({ tracks }: { tracks: TopTrack[] | null }) {
@@ -9,7 +9,7 @@ export function TopTracks({ tracks }: { tracks: TopTrack[] | null }) {
         <span className="mono pt-[3px] text-muted">This month</span>
         <span>
           {tracks
-            ? "Not enough scrobbles to rank anything yet. Busy month."
+            ? "Not enough listens to rank anything yet. Check back in a few days."
             : "Nothing ranked yet. The charts come back when the live feed does."}
         </span>
       </p>

@@ -1,5 +1,5 @@
 /**
- * Music section. Live data comes from Last.fm (see README). This file holds
+ * Music section. Live data comes from ListenBrainz, which records my Spotify plays. This file holds
  * the bits that don't change often.
  */
 export const music = {

@@ -23,22 +23,20 @@ function Art({ src, alt, size }: { src?: string; alt: string; size: number }) {
   )
 }
 
-/** Live "now playing" plus the last few scrobbles. Polls every 30 s. */
+/** Live "now playing" plus the last few listens. Polls every 30 s. */
 export function NowPlaying() {
   const state = useNowPlaying()
 
-  if (state.status === "unconfigured" || state.status === "error") {
+  if (state.status === "error") {
     return (
       <p className="ledger-row grid grid-cols-[5.5rem_1fr] gap-x-4 border-b border-b-rule py-4">
         <span className="mono pt-[3px] text-muted">Today</span>
         <span>
-          {state.status === "unconfigured"
-            ? "The live feed is taking the day off."
-            : "Last.fm isn't answering right now."}{" "}
-          <a href={site.links.lastfm} target="_blank" rel="noreferrer" className="link">
+          ListenBrainz isn&apos;t answering right now.{" "}
+          <a href={site.links.listenbrainz} target="_blank" rel="noreferrer" className="link">
             My full listening history
           </a>{" "}
-          is still on Last.fm.
+          is still there.
         </span>
       </p>
     )
@@ -60,7 +58,7 @@ export function NowPlaying() {
 
   const [current, ...recent] = state.tracks
   if (!current) {
-    return <p className="text-muted">Nothing scrobbled yet. Suspiciously quiet.</p>
+    return <p className="text-muted">Nothing played yet. Suspiciously quiet.</p>
   }
 
   return (
