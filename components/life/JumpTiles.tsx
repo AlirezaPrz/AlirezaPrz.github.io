@@ -1,6 +1,6 @@
 import Image from "next/image"
 import { lifts } from "@/data/lifting"
-import type { TopTrack } from "@/lib/lastfm"
+import type { TopTrack } from "@/lib/listenbrainz"
 import type { WatchedFilm } from "@/lib/letterboxd"
 import { kg, lbToKg, stars } from "@/lib/format"
 import { Icon, type IconName } from "../Icon"

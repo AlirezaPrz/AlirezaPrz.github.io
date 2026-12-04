@@ -6,9 +6,10 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       // Letterboxd posters (from the RSS feed)
       { protocol: "https", hostname: "a.ltrbxd.com" },
-      // Last.fm album art (both hosts are in use)
-      { protocol: "https", hostname: "lastfm.freetls.fastly.net" },
-      { protocol: "https", hostname: "lastfm-img.freetls.fastly.net" },
+      // Album art: Spotify covers (via oEmbed) and the Cover Art Archive (MusicBrainz)
+      { protocol: "https", hostname: "**.spotifycdn.com" },
+      { protocol: "https", hostname: "i.scdn.co" },
+      { protocol: "https", hostname: "coverartarchive.org" },
       // Favourite film posters (Wikipedia)
       { protocol: "https", hostname: "upload.wikimedia.org" },
     ],

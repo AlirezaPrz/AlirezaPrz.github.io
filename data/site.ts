@@ -21,7 +21,7 @@ export const site: Site = {
     linkedin: "https://www.linkedin.com/in/alireza-pourrezaaa/",
     github: "https://github.com/AlirezaPrz",
     letterboxd: "https://letterboxd.com/AlirezaPrz/",
-    lastfm: "https://www.last.fm/user/AlirezaPrz",
+    listenbrainz: "https://listenbrainz.org/user/AlirezaPrz/",
     resume: "/Alireza-Pourreza-Resume.pdf",
   },
 }
